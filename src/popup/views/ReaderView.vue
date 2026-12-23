@@ -2,6 +2,7 @@
 <script setup lang="ts">
 import type { ArticleRecord } from '../../shared/types/article';
 import { RuntimeUrl } from '../../shared/chrome/RuntimeUrl';
+import { useI18n } from '../../shared/i18n/useI18n';
 import CopyButton from '../widgets/CopyButton.vue';
 import StatusBanner from '../widgets/StatusBanner.vue';
 
@@ -13,6 +14,8 @@ defineProps<{
 
 /** 运行时 URL 助手 */
 const runtimeUrl = new RuntimeUrl();
+/** 国际化 */
+const { t } = useI18n();
 
 /**
  * 在新标签页打开独立阅读页。
@@ -27,31 +30,31 @@ function openReaderPage(): void {
     <StatusBanner
       v-if="article === null"
       tone="warn"
-      text="还没有可阅读的抽取结果。请先在「抽取」页完成当前页分析。"
+      :text="t('readerEmpty')"
     />
     <template v-else>
       <div class="row">
         <CopyButton
           :text="article.bodyText"
-          label="复制干净正文"
+          :label="t('copyCleanBody')"
         />
         <button
           class="btn secondary"
           type="button"
           @click="openReaderPage"
         >
-          打开独立阅读页
+          {{ t('openReaderPage') }}
         </button>
       </div>
       <article class="card">
-        <h2>{{ article.title === '' ? '未命名文章' : article.title }}</h2>
+        <h2>{{ article.title === '' ? t('untitled') : article.title }}</h2>
         <p class="muted">
-          {{ article.authors.join('、') || '未知作者' }}
+          {{ article.authors.join(', ') || t('unknownAuthor') }}
           ·
-          {{ article.publishedAt || '未知日期' }}
+          {{ article.publishedAt || t('unknownDate') }}
         </p>
         <div class="reader-body">
-          {{ article.bodyText || '（无正文）' }}
+          {{ article.bodyText || t('emptyBody') }}
         </div>
       </article>
     </template>

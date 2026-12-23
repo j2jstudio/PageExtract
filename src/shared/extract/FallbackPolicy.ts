@@ -1,7 +1,7 @@
 /**
  * 根据抽取结果生成降级提示，并决定是否回退到原始文本。
  */
-import type { ArticleOverrides, EditableField } from '../types/article';
+import type { ArticleOverrides, EditableField, NoticeCode } from '../types/article';
 import type { NormalizedExtraction, PageSnapshot } from '../types/extraction';
 
 /** 降级决策结果 */
@@ -16,8 +16,8 @@ export interface FallbackDecision {
   bodyText: string;
   /** 仍缺失的字段 */
   missingFields: EditableField[];
-  /** 中文提示列表 */
-  notices: string[];
+  /** 降级提示代码 */
+  notices: NoticeCode[];
   /** 是否使用了原始文本作为正文 */
   usedRawFallback: boolean;
 }
@@ -39,9 +39,9 @@ export class FallbackPolicy {
     overrides: ArticleOverrides = {},
     preferRawText = false,
   ): FallbackDecision {
-    const notices: string[] = [];
+    const notices: NoticeCode[] = [];
     if (!extraction.isArticle) {
-      notices.push('当前页不是文章页。你仍可查看抽取结果，或回退到原始文本并手工补全字段。');
+      notices.push('notArticle');
     }
 
     const title = this.pickText(overrides.title, extraction.title, snapshot.documentTitle);
@@ -56,17 +56,13 @@ export class FallbackPolicy {
       if (raw !== '') {
         bodyText = raw;
         usedRawFallback = true;
-        notices.push(
-          preferRawText
-            ? '已按你的选择展示页面原始文本。'
-            : '未能得到干净正文，已回退展示页面原始文本。你可以手工编辑后再导出。',
-        );
+        notices.push(preferRawText ? 'rawPreferred' : 'rawFallback');
       }
     }
 
     const missingFields = this.collectMissing(title, authors, publishedAt, bodyText);
     if (missingFields.length > 0) {
-      notices.push(`以下字段缺失，请手工补充：${missingFields.map((field) => this.labelOf(field)).join('、')}。`);
+      notices.push('missingFields');
     }
 
     return { title, authors, publishedAt, bodyText, missingFields, notices, usedRawFallback };
@@ -111,22 +107,5 @@ export class FallbackPolicy {
       missing.push('bodyText');
     }
     return missing;
-  }
-
-  /**
-   * 字段中文名。
-   * @param field 字段标识
-   */
-  private labelOf(field: EditableField): string {
-    switch (field) {
-      case 'title':
-        return '标题';
-      case 'authors':
-        return '作者';
-      case 'publishedAt':
-        return '发布日期';
-      case 'bodyText':
-        return '正文';
-    }
   }
 }

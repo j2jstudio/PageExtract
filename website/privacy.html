@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PageExtract Privacy Policy</title>
+    <link rel="icon" href="./assets/favicon.png" />
+    <link rel="canonical" href="https://pageextract.tools.place/privacy.html" />
+    <meta property="og:title" content="PageExtract Privacy Policy" />
+    <meta property="og:url" content="https://pageextract.tools.place/privacy.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/site.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-row">
+        <a class="brand" href="./index.html">PageExtract</a>
+        <div class="toolbar">
+          <select id="privacy-locale" aria-label="Language">
+            <option value="en">English</option>
+            <option value="zh_CN">简体中文</option>
+          </select>
+          <button id="theme-toggle" class="theme" type="button">Theme</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="section privacy-body">
+      <div class="wrap">
+        <article id="privacy-en">
+          <h1>Privacy Policy</h1>
+          <p>Effective date: 23 December 2026. This policy covers the PageExtract Chrome extension and https://pageextract.tools.place.</p>
+          <h2>What the extension does</h2>
+          <p>PageExtract reads the rendered page of the tab you choose, then extracts article metadata and clean body text on your device. Extraction uses the open-source webxtract model packaged with the extension.</p>
+          <h2>Data that stays on the device</h2>
+          <p>Page HTML, extracted text, and your language preference stay in the browser. The latest extraction is kept in IndexedDB so the reader page can open it. Language choice is stored in localStorage. PageExtract does not upload article text, browsing history, or page content to any server.</p>
+          <h2>Permissions</h2>
+          <p>The extension requests only <code>activeTab</code> and <code>scripting</code>. Access starts when you click the extension icon. There are no host permissions, no cookies for tracking, and no remote code.</p>
+          <h2>Website and feedback</h2>
+          <p>The marketing site is static. The feedback form is provided by https://feedback.tools.place. If you submit feedback, that service receives the fields you enter, such as product name, message, category, name, and email. PageExtract itself does not receive those submissions.</p>
+          <h2>Contact</h2>
+          <p>Questions can be sent through <a href="https://feedback.tools.place/?product_name=PageExtract">feedback.tools.place</a>.</p>
+        </article>
+
+        <article id="privacy-zh" hidden>
+          <h1>隐私政策</h1>
+          <p>生效日期：2026 年 12 月 23 日。本政策适用于页萃 PageExtract Chrome 扩展以及 https://pageextract.tools.place。</p>
+          <h2>扩展做什么</h2>
+          <p>页萃读取你选择的标签页渲染后的页面，并在本机抽取文章元数据和干净正文。抽取使用随扩展打包的开源 webxtract 模型。</p>
+          <h2>留在本机的数据</h2>
+          <p>页面 HTML、抽取结果和语言偏好都留在浏览器中。最近一次抽取保存在 IndexedDB，供阅读页打开。语言选择保存在 localStorage。页萃不会把文章正文、浏览记录或页面内容上传到任何服务器。</p>
+          <h2>权限</h2>
+          <p>扩展只申请 <code>activeTab</code> 与 <code>scripting</code>。只有在你点击扩展图标后才会开始访问。没有主机权限，没有用于追踪的 Cookie，也没有远程代码。</p>
+          <h2>官网与反馈</h2>
+          <p>官网是静态页面。反馈表单由 https://feedback.tools.place 提供。如果你提交反馈，该服务会收到你填写的产品名、留言、类别、姓名和邮箱。页萃本身不会接收这些提交。</p>
+          <h2>联系</h2>
+          <p>可通过 <a href="https://feedback.tools.place/?product_name=PageExtract">feedback.tools.place</a> 提问。</p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <a href="./index.html">PageExtract</a>
+        <a href="https://tools.place">tools.place</a>
+      </div>
+    </footer>
+    <script src="./scripts/privacy.js"></script>
+  </body>
+</html>

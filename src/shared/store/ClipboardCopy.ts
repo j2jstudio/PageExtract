@@ -12,7 +12,7 @@ export class ClipboardCopy {
    */
   public async copy(text: string): Promise<void> {
     if (text.trim() === '') {
-      throw new Error('没有可复制的内容。');
+      throw new Error('empty');
     }
     await navigator.clipboard.writeText(text);
   }

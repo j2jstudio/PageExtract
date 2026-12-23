@@ -21,9 +21,9 @@ describe('ClipExporter', () => {
     const doc = exporter.export(input, 'md');
     expect(doc.fileName.endsWith('.md')).toBe(true);
     expect(doc.content).toContain('# Why we batched our writes');
-    expect(doc.content).toContain('作者：Tae Kim');
-    expect(doc.content).toContain('发布日期：2026-05-04');
-    expect(doc.content).toContain('原文：https://example.org/blog/batched-writes');
+    expect(doc.content).toContain('Author: Tae Kim');
+    expect(doc.content).toContain('Published: 2026-05-04');
+    expect(doc.content).toContain('Source: https://example.org/blog/batched-writes');
     expect(doc.content).toContain('Our crawler used to write one row per request.');
   });
 

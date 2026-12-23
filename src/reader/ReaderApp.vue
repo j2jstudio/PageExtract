@@ -4,15 +4,19 @@ import { onMounted, ref } from 'vue';
 import { ArticleStore } from '../shared/store/ArticleStore';
 import { ClipboardCopy } from '../shared/store/ClipboardCopy';
 import type { ArticleRecord } from '../shared/types/article';
+import { useI18n } from '../shared/i18n/useI18n';
+import LanguageSelect from '../popup/i18n/LanguageSelect.vue';
 
 /** 本地仓库 */
 const store = new ArticleStore();
 /** 剪贴板助手 */
 const clipboard = new ClipboardCopy();
+/** 国际化 */
+const { t } = useI18n();
 /** 当前文章 */
 const article = ref<ArticleRecord | null>(null);
-/** 状态文案 */
-const statusText = ref('正在读取最近一次抽取结果…');
+/** 状态文案键；空串表示无状态 */
+const statusKey = ref<'readerLoading' | 'readerNoRecord' | 'readerLoadFailed' | 'readerCopied' | ''>('readerLoading');
 
 /**
  * 复制正文。
@@ -22,15 +26,15 @@ async function copyBody(): Promise<void> {
     return;
   }
   await clipboard.copy(article.value.bodyText);
-  statusText.value = '正文已复制';
+  statusKey.value = 'readerCopied';
 }
 
 onMounted(async () => {
   try {
     article.value = await store.loadLatest();
-    statusText.value = article.value === null ? '还没有抽取记录。请先点击扩展图标完成抽取。' : '';
-  } catch (error: unknown) {
-    statusText.value = error instanceof Error ? error.message : '读取失败';
+    statusKey.value = article.value === null ? 'readerNoRecord' : '';
+  } catch {
+    statusKey.value = 'readerLoadFailed';
   }
 });
 </script>
@@ -43,30 +47,31 @@ onMounted(async () => {
         :disabled="article === null"
         @click="copyBody"
       >
-        复制正文
+        {{ t('readerCopy') }}
       </button>
+      <LanguageSelect />
     </div>
     <p
-      v-if="statusText !== ''"
+      v-if="statusKey !== ''"
       class="empty"
     >
-      {{ statusText }}
+      {{ t(statusKey) }}
     </p>
     <article v-if="article !== null">
-      <h1>{{ article.title === '' ? '未命名文章' : article.title }}</h1>
+      <h1>{{ article.title === '' ? t('untitled') : article.title }}</h1>
       <p class="meta">
-        {{ article.authors.join('、') || '未知作者' }}
+        {{ article.authors.join(', ') || t('unknownAuthor') }}
         ·
-        {{ article.publishedAt || '未知日期' }}
+        {{ article.publishedAt || t('unknownDate') }}
         ·
         <a
           :href="article.sourceUrl"
           target="_blank"
           rel="noreferrer"
-        >原文</a>
+        >{{ t('readerSource') }}</a>
       </p>
       <div class="body">
-        {{ article.bodyText || '（无正文）' }}
+        {{ article.bodyText || t('emptyBody') }}
       </div>
     </article>
   </main>

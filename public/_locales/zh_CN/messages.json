@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "页萃 · PageExtract"
+  },
+  "extDescription": {
+    "message": "在浏览器本地从当前标签页抽取文章标题、作者、日期与干净正文，无需后端。"
+  },
+  "extActionTitle": {
+    "message": "页萃 · 抽取当前页文章"
+  }
+}

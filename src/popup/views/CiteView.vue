@@ -4,6 +4,7 @@ import { computed, ref } from 'vue';
 import { CitationBuilder } from '../../shared/cite/CitationBuilder';
 import type { ArticleRecord } from '../../shared/types/article';
 import type { CitationStyle } from '../../shared/types/citation';
+import { useI18n } from '../../shared/i18n/useI18n';
 import CopyButton from '../widgets/CopyButton.vue';
 import StatusBanner from '../widgets/StatusBanner.vue';
 
@@ -17,6 +18,8 @@ const props = defineProps<{
 const builder = new CitationBuilder();
 /** 当前格式 */
 const style = ref<CitationStyle>('apa');
+/** 国际化 */
+const { t } = useI18n();
 
 /** 访问日期，使用本地当天 */
 const accessedAt = computed((): string => {
@@ -40,7 +43,7 @@ const citation = computed((): string => {
     <StatusBanner
       v-if="article === null"
       tone="warn"
-      text="请先完成抽取，再生成引用。"
+      :text="t('citeEmpty')"
     />
     <template v-else>
       <div class="row">
@@ -71,7 +74,7 @@ const citation = computed((): string => {
       </div>
       <CopyButton
         :text="citation"
-        label="复制引用"
+        :label="t('copyCitation')"
       />
       <pre class="card block">{{ citation }}</pre>
     </template>

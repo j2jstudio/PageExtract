@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "PageExtract — ローカル記事抽出"
+  },
+  "extDescription": {
+    "message": "現在のタブから記事のタイトル、著者、日付、整形済み本文を端末内で抽出します。バックエンドは不要です。"
+  },
+  "extActionTitle": {
+    "message": "PageExtract · この記事を抽出"
+  }
+}

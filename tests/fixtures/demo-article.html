@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Why we batched our writes</title>
+    <meta property="og:site_name" content="Field Notes" />
+    <meta name="author" content="Tae Kim" />
+    <style>
+      body { margin: 0; font-family: Georgia, serif; color: #1c2421; background: #f7f4ee; }
+      header, main, footer { max-width: 720px; margin: 0 auto; padding: 24px; }
+      nav { font-family: Inter, sans-serif; font-size: 14px; color: #5d6b66; }
+      h1 { font-size: 42px; line-height: 1.15; margin: 18px 0 8px; }
+      .byline { color: #5d6b66; }
+      p { font-size: 20px; line-height: 1.7; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>Field Notes · Engineering</nav>
+      <h1>Why we batched our writes</h1>
+      <p class="byline">By Tae Kim · May 4, 2026</p>
+    </header>
+    <main>
+      <article>
+        <p>Our crawler used to write one row per request. Most of its time went into waiting for the database to reply.</p>
+        <p>We grouped the rows into batches of 100. The same worker could now save a hundred articles in a single round trip.</p>
+        <p>The change did not make the crawler cleverer. It simply stopped asking the database to do the same handshake a hundred times.</p>
+      </article>
+    </main>
+    <footer>Field Notes</footer>
+  </body>
+</html>

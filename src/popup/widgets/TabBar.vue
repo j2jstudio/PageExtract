@@ -1,6 +1,8 @@
 <!-- 弹窗顶部功能页签 -->
 <script setup lang="ts">
+import { computed } from 'vue';
 import type { PopupTab, TabItem } from '../../shared/types/ui';
+import { useI18n } from '../../shared/i18n/useI18n';
 
 /** 页签组件属性 */
 const props = defineProps<{
@@ -14,14 +16,19 @@ const emit = defineEmits<{
   change: [tab: PopupTab];
 }>();
 
-/** 固定页签列表 */
-const tabs: TabItem[] = [
-  { id: 'extract', label: '抽取' },
-  { id: 'reader', label: '阅读' },
-  { id: 'context', label: 'AI' },
-  { id: 'clip', label: '剪藏' },
-  { id: 'cite', label: '引用' },
-];
+/** 国际化 */
+const { t } = useI18n();
+
+/** 随语言变化的页签列表 */
+const tabs = computed((): TabItem[] => {
+  return [
+    { id: 'extract', label: t('tabExtract') },
+    { id: 'reader', label: t('tabReader') },
+    { id: 'context', label: t('tabContext') },
+    { id: 'clip', label: t('tabClip') },
+    { id: 'cite', label: t('tabCite') },
+  ];
+});
 
 /**
  * 通知父组件切换页签。
@@ -35,7 +42,7 @@ function onSelect(tab: PopupTab): void {
 <template>
   <nav
     class="tab-bar"
-    aria-label="功能页签"
+    :aria-label="t('tabsAria')"
   >
     <button
       v-for="tab in tabs"

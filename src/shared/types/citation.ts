@@ -23,6 +23,8 @@ export interface CitationInput {
   publishedAt: string;
   /** 来源 URL */
   sourceUrl: string;
+  /** 站点名；空串时由生成器从 URL 推导 */
+  siteName: string;
   /** 访问日期 YYYY-MM-DD，用于 APA/MLA 的检索日期 */
   accessedAt: string;
 }

@@ -14,6 +14,8 @@ interface InjectedSnapshot {
   html: string;
   /** 可见纯文本 */
   rawText: string;
+  /** 站点名 */
+  siteName: string;
 }
 
 /**
@@ -36,13 +38,13 @@ export class TabCapture {
   public async captureActiveTab(): Promise<PageSnapshot> {
     const tab = await this.queryActiveTab();
     if (tab === null) {
-      throw this.fail('noTab', '未找到当前激活标签页。');
+      throw this.fail('noTab', '');
     }
     if (this.restrictedUrl.isRestricted(tab.url)) {
-      throw this.fail('restricted', this.restrictedUrl.explain(tab.url));
+      throw this.fail('restricted', tab.url ?? '');
     }
     if (tab.id === undefined) {
-      throw this.fail('noTab', '当前标签页缺少标识，无法注入脚本。');
+      throw this.fail('noTab', 'missing-id');
     }
     return this.injectAndRead(tab.id);
   }
@@ -68,10 +70,10 @@ export class TabCapture {
       const first = results[0];
       const payload = first?.result;
       if (!this.isSnapshot(payload)) {
-        throw this.fail('injectFailed', '未能读取页面渲染结果，请刷新页面后重试。');
+        throw this.fail('injectFailed', '');
       }
       if (payload.html.trim() === '') {
-        throw this.fail('emptyHtml', '页面 HTML 为空，无法抽取。');
+        throw this.fail('emptyHtml', '');
       }
       return payload;
     } catch (error: unknown) {
@@ -79,7 +81,7 @@ export class TabCapture {
         throw error;
       }
       const detail = error instanceof Error ? error.message : String(error);
-      throw this.fail('injectFailed', `无法注入脚本读取当前页：${detail}`);
+      throw this.fail('injectFailed', detail);
     }
   }
 
@@ -96,7 +98,8 @@ export class TabCapture {
       typeof record['url'] === 'string' &&
       typeof record['documentTitle'] === 'string' &&
       typeof record['html'] === 'string' &&
-      typeof record['rawText'] === 'string'
+      typeof record['rawText'] === 'string' &&
+      typeof record['siteName'] === 'string'
     );
   }
 
@@ -127,10 +130,13 @@ export class TabCapture {
  */
 function collectRenderedSnapshot(): InjectedSnapshot {
   const rawText = document.body.innerText;
+  const meta = document.querySelector('meta[property="og:site_name"]');
+  const siteName = meta?.getAttribute('content')?.trim() ?? '';
   return {
     url: location.href,
     documentTitle: document.title,
     html: document.documentElement.outerHTML,
     rawText,
+    siteName,
   };
 }

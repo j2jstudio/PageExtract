@@ -13,6 +13,7 @@ function snapshot(partial: Partial<PageSnapshot> = {}): PageSnapshot {
     documentTitle: '文档标题',
     html: '<html><body>hello</body></html>',
     rawText: '原始可见文本',
+    siteName: '',
     ...partial,
   };
 }
@@ -39,10 +40,10 @@ function extraction(partial: Partial<NormalizedExtraction> = {}): NormalizedExtr
 }
 
 describe('FallbackPolicy', () => {
-  it('非文章页会给出中文提示', () => {
+  it('非文章页会给出提示代码', () => {
     const policy = new FallbackPolicy();
     const decision = policy.decide(extraction({ isArticle: false }), snapshot());
-    expect(decision.notices.some((item) => item.includes('不是文章页'))).toBe(true);
+    expect(decision.notices).toContain('notArticle');
   });
 
   it('正文缺失时回退到原始文本', () => {
@@ -70,6 +71,7 @@ describe('ArticleAssembler', () => {
     const assembler = new ArticleAssembler();
     const record = assembler.assemble(snapshot(), extraction());
     expect(record.sourceUrl).toBe('https://example.org/post');
+    expect(record.siteName).toBe('example.org');
     expect(record.title).toBe('抽出标题');
     expect(record.confidences.body).toBe(0.85);
     expect(record.usedRawFallback).toBe(false);

@@ -2,6 +2,7 @@
 <script setup lang="ts">
 import { reactive, watch } from 'vue';
 import type { ArticleOverrides, ArticleRecord } from '../../shared/types/article';
+import { useI18n } from '../../shared/i18n/useI18n';
 
 /** 表单属性 */
 const props = defineProps<{
@@ -17,12 +18,15 @@ const emit = defineEmits<{
   raw: [];
 }>();
 
+/** 国际化 */
+const { t } = useI18n();
+
 /** 可编辑草稿 */
 const draft = reactive({
   /** 标题草稿 */
   title: props.article.title,
-  /** 作者草稿，使用顿号分隔 */
-  authors: props.article.authors.join('、'),
+  /** 作者草稿，使用逗号分隔 */
+  authors: props.article.authors.join(', '),
   /** 日期草稿 */
   publishedAt: props.article.publishedAt,
   /** 正文草稿 */
@@ -33,7 +37,7 @@ watch(
   () => props.article,
   (article) => {
     draft.title = article.title;
-    draft.authors = article.authors.join('、');
+    draft.authors = article.authors.join(', ');
     draft.publishedAt = article.publishedAt;
     draft.bodyText = article.bodyText;
   },
@@ -41,7 +45,7 @@ watch(
 
 /**
  * 将作者文本拆成列表。
- * @param value 顿号、逗号或空白分隔的作者
+ * @param value 逗号、顿号或空白分隔的作者
  */
 function splitAuthors(value: string): string[] {
   return value
@@ -68,24 +72,24 @@ function onApply(): void {
     class="card field-grid"
     @submit.prevent="onApply"
   >
-    <strong>手工补全 / 编辑</strong>
+    <strong>{{ t('manualEdit') }}</strong>
     <label>
-      标题
+      {{ t('fieldTitle') }}
       <input v-model="draft.title">
     </label>
     <label>
-      作者（顿号分隔）
+      {{ t('fieldAuthors') }}
       <input v-model="draft.authors">
     </label>
     <label>
-      发布日期
+      {{ t('fieldDate') }}
       <input
         v-model="draft.publishedAt"
         placeholder="YYYY-MM-DD"
       >
     </label>
     <label>
-      正文
+      {{ t('fieldBody') }}
       <textarea
         v-model="draft.bodyText"
         rows="5"
@@ -96,14 +100,14 @@ function onApply(): void {
         class="btn"
         type="submit"
       >
-        应用补全
+        {{ t('applyOverrides') }}
       </button>
       <button
         class="btn secondary"
         type="button"
         @click="emit('raw')"
       >
-        查看原始文本
+        {{ t('viewRaw') }}
       </button>
     </div>
   </form>

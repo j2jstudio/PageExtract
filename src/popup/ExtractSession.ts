@@ -67,7 +67,7 @@ export class ExtractSession {
    */
   public async reassemble(overrides: ArticleOverrides, preferRawText: boolean): Promise<ArticleRecord> {
     if (this.snapshot === null || this.extraction === null) {
-      throw new Error('尚未完成抽取，无法重新组装。');
+      throw new ExtractError('extractFailed', 'not-ready');
     }
     const record = this.assembler.assemble(this.snapshot, this.extraction, overrides, preferRawText);
     await this.store.saveLatest(record);
@@ -89,7 +89,7 @@ export class ExtractSession {
     if (message.includes('tiny.bin')) {
       return { code: 'weightsFailed', message };
     }
-    return { code: 'extractFailed', message: `抽取失败：${message}` };
+    return { code: 'extractFailed', message };
   }
 
   /**

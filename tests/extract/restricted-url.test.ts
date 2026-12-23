@@ -15,8 +15,8 @@ describe('RestrictedUrl', () => {
     expect(restricted.isRestricted('https://example.org/article')).toBe(false);
   });
 
-  it('说明文案包含中文提示', () => {
-    expect(restricted.explain('chrome://extensions')).toContain('无法读取该页面');
+  it('说明返回受限页面地址', () => {
+    expect(restricted.explain('chrome://extensions')).toBe('chrome://extensions');
   });
 });
 

@@ -1,6 +1,6 @@
-# 页萃 · 本地文章抽取
+# PageExtract · 页萃
 
-基于开源库 [webxtract](https://github.com/taehnkim/webxtract)（MIT）的 Chrome Manifest V3 扩展。在浏览器本地从当前标签页**渲染后的 DOM** 抽取文章标题、作者、日期与干净正文，不依赖任何后端或外部 API。
+基于开源库 [webxtract](https://github.com/taehnkim/webxtract)（MIT）的 Chrome Manifest V3 扩展。在浏览器本地从当前标签页**渲染后的 DOM** 抽取文章标题、作者、日期与干净正文，不依赖任何后端或外部 API。默认界面语言为英文，可切换 7 种语言。官网静态页位于 `website/`，商店素材位于 `store/`。
 
 ## 功能
 

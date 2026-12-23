@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "頁萃 · PageExtract"
+  },
+  "extDescription": {
+    "message": "在瀏覽器本機從目前分頁抽取文章標題、作者、日期與乾淨正文，無需後端。"
+  },
+  "extActionTitle": {
+    "message": "頁萃 · 抽取目前頁面文章"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "PageExtract — Extracteur d’articles local"
+  },
+  "extDescription": {
+    "message": "Extraire localement le titre, l’auteur, la date et le corps propre de l’onglet actuel. Aucun serveur requis."
+  },
+  "extActionTitle": {
+    "message": "PageExtract · Extraire cet article"
+  }
+}

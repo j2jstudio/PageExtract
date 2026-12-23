@@ -11,6 +11,7 @@ const input: CitationInput = {
   authors: ['Tae Kim'],
   publishedAt: '2026-05-04',
   sourceUrl: 'https://example.org/blog/batched-writes',
+  siteName: 'example.org',
   accessedAt: '2026-12-23',
 };
 
@@ -24,6 +25,16 @@ describe('CitationBuilder', () => {
     expect(result.text).toContain('(2026, May 4)');
     expect(result.text).toContain('Why we batched our writes');
     expect(result.text).toContain('https://example.org/blog/batched-writes');
+    expect(result.text).toContain('example.org');
+  });
+
+  it('本地地址缺少站点名时使用可读回退', () => {
+    const local: CitationInput = {
+      ...input,
+      sourceUrl: 'http://127.0.0.1:8765/sample-article.html',
+      siteName: '',
+    };
+    expect(builder.build(local, 'apa').text).toContain('Local page');
   });
 
   it('生成 MLA 引用', () => {

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "PageExtract — 로컬 기사 추출"
+  },
+  "extDescription": {
+    "message": "현재 탭에서 기사 제목, 작성자, 날짜, 정리된 본문을 기기 안에서 추출합니다. 백엔드가 필요 없습니다."
+  },
+  "extActionTitle": {
+    "message": "PageExtract · 이 기사 추출"
+  }
+}

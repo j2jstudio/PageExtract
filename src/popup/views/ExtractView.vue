@@ -1,6 +1,8 @@
 <!-- 抽取结果与置信度视图 -->
 <script setup lang="ts">
-import type { ArticleOverrides, ArticleRecord } from '../../shared/types/article';
+import type { ArticleOverrides, ArticleRecord, EditableField, NoticeCode } from '../../shared/types/article';
+import type { MessageKey } from '../../shared/i18n/MessageCatalog';
+import { useI18n } from '../../shared/i18n/useI18n';
 import ConfidenceMeter from '../widgets/ConfidenceMeter.vue';
 import FieldEditor from '../widgets/FieldEditor.vue';
 import StatusBanner from '../widgets/StatusBanner.vue';
@@ -25,12 +27,36 @@ const emit = defineEmits<{
   raw: [];
 }>();
 
+/** 国际化 */
+const { t } = useI18n();
+
+/** 提示代码到词条的映射 */
+const NOTICE_KEYS: Record<NoticeCode, MessageKey> = {
+  notArticle: 'noticeNotArticle',
+  rawPreferred: 'noticeRawPreferred',
+  rawFallback: 'noticeRawFallback',
+  missingFields: 'noticeMissing',
+};
+
+/** 缺失字段到词条的映射 */
+const FIELD_KEYS: Record<EditableField, MessageKey> = {
+  title: 'fieldNameTitle',
+  authors: 'fieldNameAuthors',
+  publishedAt: 'fieldNameDate',
+  bodyText: 'fieldNameBody',
+};
+
 /**
- * 将 0-1 分数格式化为百分比文本。
- * @param score 置信度
+ * 翻译一条降级提示。
+ * @param article 当前文章
+ * @param notice 提示代码
  */
-function articleLabel(isArticle: boolean): string {
-  return isArticle ? '是文章页' : '可能不是文章页';
+function noticeText(article: ArticleRecord, notice: NoticeCode): string {
+  if (notice !== 'missingFields') {
+    return t(NOTICE_KEYS[notice]);
+  }
+  const fields = article.missingFields.map((field) => t(FIELD_KEYS[field])).join(', ');
+  return t('noticeMissing', { fields });
 }
 </script>
 
@@ -43,7 +69,7 @@ function articleLabel(isArticle: boolean): string {
         :disabled="loading"
         @click="emit('reload')"
       >
-        {{ loading ? '正在抽取…' : '重新抽取当前页' }}
+        {{ loading ? t('reloading') : t('reload') }}
       </button>
     </div>
 
@@ -57,7 +83,7 @@ function articleLabel(isArticle: boolean): string {
       v-if="loading"
       class="muted"
     >
-      正在读取当前标签页渲染后的 DOM，并在本地运行 webxtract…
+      {{ t('loadingDom') }}
     </p>
 
     <template v-if="article !== null">
@@ -65,45 +91,45 @@ function articleLabel(isArticle: boolean): string {
         v-for="notice in article.notices"
         :key="notice"
         tone="warn"
-        :text="notice"
+        :text="noticeText(article, notice)"
       />
 
       <div class="card">
         <p class="muted">
-          {{ articleLabel(article.isArticle) }} · {{ article.sourceUrl }}
+          {{ article.isArticle ? t('isArticle') : t('notArticle') }} · {{ article.sourceUrl }}
         </p>
-        <h2>{{ article.title === '' ? '（无标题）' : article.title }}</h2>
-        <p>作者：{{ article.authors.length === 0 ? '未知' : article.authors.join('、') }}</p>
-        <p>发布日期：{{ article.publishedAt === '' ? '未知' : article.publishedAt }}</p>
+        <h2>{{ article.title === '' ? t('untitled') : article.title }}</h2>
+        <p>{{ t('authorLabel') }}: {{ article.authors.length === 0 ? t('unknown') : article.authors.join(', ') }}</p>
+        <p>{{ t('dateLabel') }}: {{ article.publishedAt === '' ? t('unknown') : article.publishedAt }}</p>
         <p class="muted">
-          正文 {{ article.bodyText.length }} 字
-          <span v-if="article.usedRawFallback"> · 当前为原始文本回退</span>
+          {{ t('bodyChars', { count: article.bodyText.length }) }}
+          <span v-if="article.usedRawFallback"> · {{ t('rawFallbackNote') }}</span>
         </p>
       </div>
 
       <div class="card">
         <ConfidenceMeter
-          label="文章页"
+          :label="t('confidenceArticle')"
           :score="article.confidences.isArticle"
         />
         <ConfidenceMeter
-          label="标题"
+          :label="t('confidenceTitle')"
           :score="article.confidences.title"
         />
         <ConfidenceMeter
-          label="署名"
+          :label="t('confidenceByline')"
           :score="article.confidences.byline"
         />
         <ConfidenceMeter
-          label="作者存在"
+          :label="t('confidenceAuthor')"
           :score="article.confidences.authorPresence"
         />
         <ConfidenceMeter
-          label="日期"
+          :label="t('confidenceDate')"
           :score="article.confidences.publishedAt"
         />
         <ConfidenceMeter
-          label="正文"
+          :label="t('confidenceBody')"
           :score="article.confidences.body"
         />
       </div>

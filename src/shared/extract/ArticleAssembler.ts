@@ -3,6 +3,8 @@
  */
 import type { ArticleOverrides, ArticleRecord } from '../types/article';
 import type { NormalizedExtraction, PageSnapshot } from '../types/extraction';
+import { BodyDeduper } from '../text/BodyDeduper';
+import { SiteName } from '../text/SiteName';
 import { FallbackPolicy } from './FallbackPolicy';
 
 /**
@@ -11,12 +13,24 @@ import { FallbackPolicy } from './FallbackPolicy';
 export class ArticleAssembler {
   /** 降级策略 */
   private readonly fallbackPolicy: FallbackPolicy;
+  /** 正文去重器 */
+  private readonly bodyDeduper: BodyDeduper;
+  /** 站点名解析器 */
+  private readonly siteName: SiteName;
 
   /**
    * @param fallbackPolicy 可注入的降级策略
+   * @param bodyDeduper 可注入的正文去重器
+   * @param siteName 可注入的站点名解析器
    */
-  public constructor(fallbackPolicy: FallbackPolicy = new FallbackPolicy()) {
+  public constructor(
+    fallbackPolicy: FallbackPolicy = new FallbackPolicy(),
+    bodyDeduper: BodyDeduper = new BodyDeduper(),
+    siteName: SiteName = new SiteName(),
+  ) {
     this.fallbackPolicy = fallbackPolicy;
+    this.bodyDeduper = bodyDeduper;
+    this.siteName = siteName;
   }
 
   /**
@@ -33,14 +47,18 @@ export class ArticleAssembler {
     preferRawText = false,
   ): ArticleRecord {
     const decision = this.fallbackPolicy.decide(extraction, snapshot, overrides, preferRawText);
+    const bodyText = this.bodyDeduper.stripLeadingDuplicates(decision.bodyText, decision.title, decision.publishedAt);
+    const resolvedSite =
+      snapshot.siteName.trim() !== '' ? snapshot.siteName.trim() : this.siteName.resolve(snapshot.html, snapshot.url);
     return {
       sourceUrl: snapshot.url,
+      siteName: resolvedSite,
       capturedAt: new Date().toISOString(),
       isArticle: extraction.isArticle,
       title: decision.title,
       authors: decision.authors,
       publishedAt: decision.publishedAt,
-      bodyText: decision.bodyText,
+      bodyText,
       rawText: snapshot.rawText,
       confidences: extraction.confidences,
       missingFields: decision.missingFields,

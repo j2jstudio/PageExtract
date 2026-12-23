@@ -12,6 +12,8 @@ export interface PageSnapshot {
   html: string;
   /** 页面可见纯文本，供抽取失败时回退 */
   rawText: string;
+  /** 站点名，优先来自 og:site_name，否则为清理后的域名 */
+  siteName: string;
 }
 
 /** 各字段置信度，范围 [0, 1]；未知时为 null */

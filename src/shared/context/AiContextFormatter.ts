@@ -14,6 +14,41 @@ export interface AiContextResult {
   tokenEstimate: number;
 }
 
+/** AI 上下文文案标签 */
+export interface AiContextLabels {
+  /** 文档标题 */
+  heading: string;
+  /** 标题标签 */
+  title: string;
+  /** 作者标签 */
+  author: string;
+  /** 日期标签 */
+  date: string;
+  /** 来源标签 */
+  source: string;
+  /** 正文标题 */
+  body: string;
+  /** 缺省标题 */
+  untitled: string;
+  /** 缺省作者或日期 */
+  unknown: string;
+  /** 缺省正文 */
+  noBody: string;
+}
+
+/** 默认英文标签 */
+const DEFAULT_LABELS: AiContextLabels = {
+  heading: 'Article context',
+  title: 'Title',
+  author: 'Author',
+  date: 'Published',
+  source: 'Source',
+  body: 'Body',
+  untitled: 'Untitled article',
+  unknown: 'Unknown',
+  noBody: '(No body text)',
+};
+
 /**
  * AI 上下文格式化器。
  */
@@ -31,21 +66,22 @@ export class AiContextFormatter {
   /**
    * 生成带统计信息的 AI 上下文。
    * @param article 文章记录
+   * @param labels 界面语言标签
    */
-  public format(article: ArticleRecord): AiContextResult {
-    const authors = article.authors.length === 0 ? '未知' : article.authors.join('、');
-    const date = article.publishedAt.trim() === '' ? '未知' : article.publishedAt.trim();
-    const title = article.title.trim() === '' ? '未命名文章' : article.title.trim();
-    const body = article.bodyText.trim() === '' ? '（无正文）' : article.bodyText.trim();
+  public format(article: ArticleRecord, labels: AiContextLabels = DEFAULT_LABELS): AiContextResult {
+    const authors = article.authors.length === 0 ? labels.unknown : article.authors.join(', ');
+    const date = article.publishedAt.trim() === '' ? labels.unknown : article.publishedAt.trim();
+    const title = article.title.trim() === '' ? labels.untitled : article.title.trim();
+    const body = article.bodyText.trim() === '' ? labels.noBody : article.bodyText.trim();
     const text = [
-      '# 文章上下文',
+      `# ${labels.heading}`,
       '',
-      `- 标题：${title}`,
-      `- 作者：${authors}`,
-      `- 发布日期：${date}`,
-      `- 来源：${article.sourceUrl}`,
+      `- ${labels.title}: ${title}`,
+      `- ${labels.author}: ${authors}`,
+      `- ${labels.date}: ${date}`,
+      `- ${labels.source}: ${article.sourceUrl}`,
       '',
-      '## 正文',
+      `## ${labels.body}`,
       '',
       body,
       '',

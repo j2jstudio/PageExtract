@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "PageExtract — Local Article Extractor"
+  },
+  "extDescription": {
+    "message": "Extract article title, author, date, and clean body from the current tab locally. No backend required."
+  },
+  "extActionTitle": {
+    "message": "PageExtract · Extract this article"
+  }
+}

@@ -47,6 +47,22 @@ body {
   display: flex;
   gap: 8px;
   margin-bottom: 20px;
+  align-items: end;
+}
+
+.language-select {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.language-select select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: #fff;
+  color: var(--ink);
 }
 
 .toolbar button {

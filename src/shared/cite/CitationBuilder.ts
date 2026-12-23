@@ -37,6 +37,7 @@ export class CitationBuilder {
         authors: article.authors,
         publishedAt: article.publishedAt,
         sourceUrl: article.sourceUrl,
+        siteName: article.siteName,
         accessedAt,
       },
       style,
@@ -67,7 +68,7 @@ export class CitationBuilder {
     const authors = this.authorName.toApa(input.authors);
     const date = this.citeDate.toApa(input.publishedAt);
     const title = input.title.trim() === '' ? 'Untitled' : input.title.trim();
-    const site = this.siteName(input.sourceUrl);
+    const site = this.resolveSite(input);
     const lead = authors === '' ? `${title}.` : `${authors} ${date}.`;
     const body = authors === '' ? ` ${date}.` : ` ${title}.`;
     return `${lead}${body} ${site}. ${input.sourceUrl}`.replace(/\s+/g, ' ').trim();
@@ -80,7 +81,7 @@ export class CitationBuilder {
   public toMla(input: CitationInput): string {
     const authors = this.authorName.toMla(input.authors);
     const title = input.title.trim() === '' ? 'Untitled' : input.title.trim();
-    const site = this.siteName(input.sourceUrl);
+    const site = this.resolveSite(input);
     const date = this.citeDate.toMla(input.publishedAt);
     const accessed = this.citeDate.toMla(input.accessedAt);
     const lead = authors === '' ? `"${title}."` : `${authors}. "${title}."`;
@@ -114,12 +115,19 @@ export class CitationBuilder {
   }
 
   /**
-   * 从 URL 提取站点名。
-   * @param sourceUrl 来源地址
+   * 优先使用已解析站点名，否则从 URL 清理域名。
+   * @param input 引用输入
    */
-  private siteName(sourceUrl: string): string {
+  private resolveSite(input: CitationInput): string {
+    if (input.siteName.trim() !== '') {
+      return input.siteName.trim();
+    }
     try {
-      return new URL(sourceUrl).hostname.replace(/^www\./, '');
+      const host = new URL(input.sourceUrl).hostname.replace(/^www\./, '');
+      if (host === '' || host === 'localhost' || /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) {
+        return 'Local page';
+      }
+      return host;
     } catch {
       return 'Web';
     }

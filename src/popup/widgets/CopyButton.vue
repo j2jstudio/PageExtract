@@ -2,6 +2,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { ClipboardCopy } from '../../shared/store/ClipboardCopy';
+import { useI18n } from '../../shared/i18n/useI18n';
 
 /** 复制按钮属性 */
 const props = defineProps<{
@@ -17,6 +18,8 @@ const clipboard = new ClipboardCopy();
 const copied = ref(false);
 /** 失败信息 */
 const errorText = ref('');
+/** 国际化 */
+const { t } = useI18n();
 
 /**
  * 执行复制并短暂显示成功状态。
@@ -30,7 +33,11 @@ async function onCopy(): Promise<void> {
       copied.value = false;
     }, 1200);
   } catch (error: unknown) {
-    errorText.value = error instanceof Error ? error.message : '复制失败';
+    if (error instanceof Error && error.message === 'empty') {
+      errorText.value = t('copyEmpty');
+      return;
+    }
+    errorText.value = t('copyFailed');
   }
 }
 </script>
@@ -42,7 +49,7 @@ async function onCopy(): Promise<void> {
       type="button"
       @click="onCopy"
     >
-      {{ copied ? '已复制' : label }}
+      {{ copied ? t('copied') : label }}
     </button>
     <span
       v-if="errorText !== ''"

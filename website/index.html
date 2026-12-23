@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PageExtract — Local Article Extractor</title>
+    <meta
+      name="description"
+      content="Extract the current Chrome article locally. Page text never leaves this device."
+    />
+    <link rel="icon" href="./assets/favicon.png" />
+    <link rel="canonical" href="https://pageextract.tools.place/" />
+    <meta property="og:title" content="PageExtract — Local Article Extractor" />
+    <meta
+      property="og:description"
+      content="100% on-device article extraction for Chrome. No backend, no upload."
+    />
+    <meta property="og:url" content="https://pageextract.tools.place/" />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "PageExtract",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome",
+        "url": "https://pageextract.tools.place/",
+        "description": "Local Chrome extension that extracts article metadata and clean body text on device."
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-row">
+        <a class="brand" href="./index.html">PageExtract</a>
+        <nav class="toolbar">
+          <a href="#features" data-i18n="navFeatures">Features</a>
+          <a href="#privacy" data-i18n="navPrivacy">Privacy</a>
+          <a href="#feedback" data-i18n="navFeedback">Feedback</a>
+          <select id="locale-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+            <option value="fr">Français</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="zh_CN">简体中文</option>
+            <option value="zh_TW">繁體中文</option>
+          </select>
+          <button id="theme-toggle" class="theme" type="button" data-i18n="themeToggle">Theme</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="wrap">
+        <span class="badge mono" data-i18n="heroKicker">100% on-device</span>
+        <h1 data-i18n="heroTitle">PageExtract — Local Article Extractor</h1>
+        <p class="lead" data-i18n="heroLead">
+          Extract the current article in Chrome. The page body and page content never leave this computer.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#features" data-i18n="installCta">Chrome Web Store listing coming soon</a>
+          <span class="mono muted" data-i18n="versionNote">Version 1.1.0 · Manifest V3 · no backend</span>
+        </div>
+        <p class="badge" data-i18n="localBadge">Article text stays on this device</p>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2 data-i18n="featuresTitle">Five local tools</h2>
+        <div class="grid">
+          <article class="card">
+            <h3 data-i18n="featureExtractTitle">Extract</h3>
+            <p data-i18n="featureExtractBody">Read the rendered DOM and pull title, author, date, clean body, and confidence scores.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="featureReaderTitle">Reader</h3>
+            <p data-i18n="featureReaderBody">Open a calm reading view and copy the clean body in one click.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="featureAiTitle">AI context</h3>
+            <p data-i18n="featureAiBody">Format title, author, date, source, and body for an AI prompt, with character and token estimates.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="featureClipTitle">Markdown clip</h3>
+            <p data-i18n="featureClipBody">Copy or download a Markdown or plain-text clip with the source link.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="featureCiteTitle">Citations</h3>
+            <p data-i18n="featureCiteBody">Generate APA, MLA, and BibTeX citations from the extracted metadata.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="wrap">
+        <h2 data-i18n="privacyTitle">Privacy and permissions</h2>
+        <p data-i18n="privacyBody">
+          PageExtract asks only for activeTab and scripting. It reads the current tab after you click the icon.
+        </p>
+        <ul>
+          <li data-i18n="permActiveTab">activeTab: temporary access to the tab you chose</li>
+          <li data-i18n="permScripting">scripting: inject a local reader for the rendered HTML</li>
+          <li data-i18n="permNone">No analytics, no account, no upload of page content</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="feedback">
+      <div class="wrap">
+        <h2 data-i18n="feedbackTitle">Feedback</h2>
+        <p data-i18n="feedbackLead">Send a bug report or idea through the embedded feedback form.</p>
+        <iframe
+          class="feedback"
+          title="PageExtract feedback"
+          src="https://feedback.tools.place/?embedded=1&amp;product_name=PageExtract"
+        ></iframe>
+        <p>
+          <a
+            href="https://feedback.tools.place/?product_name=PageExtract"
+            target="_blank"
+            rel="noreferrer"
+            data-i18n="feedbackOpen"
+          >Open feedback in a new window</a>
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <span data-i18n="footerMit">Built on the MIT-licensed webxtract project.</span>
+        <span>
+          <a href="https://tools.place" data-i18n="footerTools">tools.place</a>
+          ·
+          <a href="./privacy.html" data-i18n="footerPrivacy">Privacy policy</a>
+        </span>
+      </div>
+    </footer>
+
+    <script src="./locales/western/en.js"></script>
+    <script src="./locales/western/de.js"></script>
+    <script src="./locales/western/fr.js"></script>
+    <script src="./locales/cjk/ja.js"></script>
+    <script src="./locales/cjk/ko.js"></script>
+    <script src="./locales/cjk/zhCN.js"></script>
+    <script src="./locales/cjk/zhTW.js"></script>
+    <script src="./scripts/site.js"></script>
+  </body>
+</html>

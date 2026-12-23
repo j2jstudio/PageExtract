@@ -9,6 +9,7 @@ import type { ArticleRecord } from '../../src/shared/types/article';
 /** 最小文章记录 */
 const article: ArticleRecord = {
   sourceUrl: 'https://example.org/blog/batched-writes',
+  siteName: 'example.org',
   capturedAt: '2026-12-23T00:00:00.000Z',
   isArticle: true,
   title: 'Why we batched our writes',
@@ -33,10 +34,10 @@ describe('AiContextFormatter', () => {
   it('输出包含标题、作者、日期、来源与正文的结构化上下文', () => {
     const formatter = new AiContextFormatter();
     const result = formatter.format(article);
-    expect(result.text).toContain('标题：Why we batched our writes');
-    expect(result.text).toContain('作者：Tae Kim');
-    expect(result.text).toContain('发布日期：2026-05-04');
-    expect(result.text).toContain('来源：https://example.org/blog/batched-writes');
+    expect(result.text).toContain('Title: Why we batched our writes');
+    expect(result.text).toContain('Author: Tae Kim');
+    expect(result.text).toContain('Published: 2026-05-04');
+    expect(result.text).toContain('Source: https://example.org/blog/batched-writes');
     expect(result.text).toContain('Our crawler used to write one row per request.');
     expect(result.charCount).toBeGreaterThan(20);
     expect(result.tokenEstimate).toBeGreaterThan(5);

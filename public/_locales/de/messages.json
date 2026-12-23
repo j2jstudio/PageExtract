@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "PageExtract — Lokaler Artikelextraktor"
+  },
+  "extDescription": {
+    "message": "Titel, Autor, Datum und bereinigten Text der aktuellen Seite lokal extrahieren. Kein Backend erforderlich."
+  },
+  "extActionTitle": {
+    "message": "PageExtract · Diesen Artikel extrahieren"
+  }
+}

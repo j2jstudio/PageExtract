@@ -45,11 +45,10 @@ export class RestrictedUrl {
   }
 
   /**
-   * 返回受限页面的中文说明。
+   * 返回受限页面地址，供界面按当前语言组织说明。
    * @param url 当前地址
    */
   public explain(url: string | undefined): string {
-    const shown = url === undefined || url.trim() === '' ? '未知地址' : url;
-    return `无法读取该页面（${shown}）。chrome://、扩展页、应用店等受保护页面不允许注入脚本，请打开普通 http(s) 文章页后重试。`;
+    return url === undefined || url.trim() === '' ? 'unknown' : url;
   }
 }

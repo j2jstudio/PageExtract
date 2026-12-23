@@ -6,6 +6,9 @@ import type { ConfidenceScores } from './extraction';
 /** 可被用户手工补全的字段名 */
 export type EditableField = 'title' | 'authors' | 'publishedAt' | 'bodyText';
 
+/** 降级提示代码 */
+export type NoticeCode = 'notArticle' | 'rawPreferred' | 'rawFallback' | 'missingFields';
+
 /** 用户在降级表单中提交的覆盖值 */
 export interface ArticleOverrides {
   /** 覆盖后的标题；未改动时省略该字段 */
@@ -22,6 +25,8 @@ export interface ArticleOverrides {
 export interface ArticleRecord {
   /** 来源页面 URL */
   sourceUrl: string;
+  /** 引用与展示用站点名 */
+  siteName: string;
   /** 采集时间 ISO 字符串 */
   capturedAt: string;
   /** 模型是否判定为文章页 */
@@ -40,8 +45,8 @@ export interface ArticleRecord {
   confidences: ConfidenceScores;
   /** 当前仍缺失的字段 */
   missingFields: EditableField[];
-  /** 面向用户的中文提示 */
-  notices: string[];
+  /** 降级提示代码，由界面按当前语言翻译 */
+  notices: NoticeCode[];
   /** 正文是否回退为原始文本 */
   usedRawFallback: boolean;
 }

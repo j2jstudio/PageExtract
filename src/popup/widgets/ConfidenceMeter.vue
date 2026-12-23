@@ -1,14 +1,18 @@
 <!-- 单条置信度展示 -->
 <script setup lang="ts">
 import { computed } from 'vue';
+import { useI18n } from '../../shared/i18n/useI18n';
 
 /** 置信度条属性 */
 const props = defineProps<{
-  /** 字段中文名 */
+  /** 字段名 */
   label: string;
   /** 0-1 分数；未知时为 null */
   score: number | null;
 }>();
+
+/** 国际化 */
+const { t } = useI18n();
 
 /** 百分比宽度 */
 const percent = computed((): number => {
@@ -21,7 +25,7 @@ const percent = computed((): number => {
 /** 右侧文字 */
 const text = computed((): string => {
   if (props.score === null) {
-    return '未知';
+    return t('unknown');
   }
   return `${percent.value}%`;
 });
