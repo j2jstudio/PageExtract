@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "页萃 · 本地文章抽取",
+  "version": "1.0.0",
+  "description": "使用 webxtract 在浏览器本地从当前页渲染后的 DOM 抽取文章信息，无需后端。",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "页萃 · 抽取当前页文章",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

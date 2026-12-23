@@ -1,0 +1,63 @@
+/* 独立阅读页样式 */
+:root {
+  --ink: #1c2421;
+  --muted: #5d6b66;
+  --paper: #f6f1e7;
+  --card: #fffdf8;
+  --line: #ddd2bf;
+  --teal: #145c58;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", serif;
+}
+
+.reader-page {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.reader-page h1 {
+  font-size: 32px;
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+
+.meta {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.body {
+  white-space: pre-wrap;
+  line-height: 1.85;
+  font-size: 18px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.toolbar button {
+  border: 1px solid var(--teal);
+  background: var(--teal);
+  color: #f7f3ea;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.empty {
+  color: var(--muted);
+}
