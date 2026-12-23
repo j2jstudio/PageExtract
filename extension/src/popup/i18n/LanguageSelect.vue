@@ -1,4 +1,4 @@
-<!-- 七语言切换下拉框 -->
+<!-- 九语言切换下拉框 -->
 <script setup lang="ts">
 import { SUPPORTED_LOCALES, type LocaleCode } from '../../shared/i18n/LocaleResolver';
 import { useI18n } from '../../shared/i18n/useI18n';
@@ -8,6 +8,8 @@ const LABELS: Record<LocaleCode, string> = {
   en: 'English',
   de: 'Deutsch',
   fr: 'Français',
+  es: 'Español',
+  it: 'Italiano',
   ja: '日本語',
   ko: '한국어',
   zh_CN: '简体中文',

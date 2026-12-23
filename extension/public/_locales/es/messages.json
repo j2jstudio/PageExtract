@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "PageExtract — Extractor local de artículos"
+  },
+  "extDescription": {
+    "message": "Extrae en local el título, el autor, la fecha y el cuerpo limpio de la pestaña actual. No requiere servidor."
+  },
+  "extActionTitle": {
+    "message": "PageExtract · Extraer este artículo"
+  }
+}

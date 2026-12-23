@@ -6,8 +6,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-/** 仓库根目录 */
-const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+/** 扩展目录 */
+const extensionDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+/** 仓库根目录：从扩展目录向上一级，覆盖 extension、website 与 store */
+const rootDir = path.resolve(extensionDir, '..');
 /** 遍历时跳过的目录名 */
 const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'coverage']);
 /** 需要检查行数的代码扩展名 */

@@ -1,5 +1,5 @@
 /**
- * 扩展界面的语言状态：检测、切换、持久化与词条插值。
+ * 扩展界面的语言状态：在 9 种语言间检测、切换、持久化与词条插值。
  */
 import { MessageCatalog, type MessageKey } from './MessageCatalog';
 import { LOCALE_STORAGE_KEY, LocaleResolver, type LocaleCode } from './LocaleResolver';

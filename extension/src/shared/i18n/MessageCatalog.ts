@@ -1,9 +1,11 @@
 /**
- * 汇总 7 种语言词条，并提供按语言读取的入口。
+ * 汇总 9 种语言词条，并提供按语言读取的入口。
  */
 import { deMessages } from './western/de';
 import { enMessages } from './western/en';
+import { esMessages } from './western/es';
 import { frMessages } from './western/fr';
+import { itMessages } from './western/it';
 import { jaMessages } from './cjk/ja';
 import { koMessages } from './cjk/ko';
 import { zhCNMessages } from './cjk/zhCN';
@@ -21,6 +23,8 @@ const CATALOG: Record<LocaleCode, Messages> = {
   en: enMessages,
   de: deMessages,
   fr: frMessages,
+  es: esMessages,
+  it: itMessages,
   ja: jaMessages,
   ko: koMessages,
   zh_CN: zhCNMessages,

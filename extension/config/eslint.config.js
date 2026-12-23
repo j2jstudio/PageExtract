@@ -20,6 +20,11 @@ export default tseslint.config(
       'coverage/**',
       'vendor/**',
       'public/**',
+      'extension/dist/**',
+      'extension/node_modules/**',
+      'extension/coverage/**',
+      'extension/vendor/**',
+      'extension/public/**',
     ],
   },
   eslint.configs.recommended,
@@ -53,7 +58,7 @@ export default tseslint.config(
     files: ['**/*.ts', '**/*.vue'],
     languageOptions: {
       parserOptions: {
-        project: ['./config/tsconfig.json'],
+        project: [path.join(rootDir, 'config/tsconfig.json')],
         tsconfigRootDir: rootDir,
         extraFileExtensions: ['.vue'],
       },
@@ -65,7 +70,7 @@ export default tseslint.config(
       parser: vueParser,
       parserOptions: {
         parser: tseslint.parser,
-        project: ['./config/tsconfig.json'],
+        project: [path.join(rootDir, 'config/tsconfig.json')],
         tsconfigRootDir: rootDir,
         extraFileExtensions: ['.vue'],
       },
@@ -84,7 +89,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['scripts/**/*.mjs'],
+    files: ['scripts/**/*.mjs', 'extension/scripts/**/*.mjs'],
     rules: {
       'no-console': 'off',
     },

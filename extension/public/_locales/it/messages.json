@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "PageExtract — Estrattore locale di articoli"
+  },
+  "extDescription": {
+    "message": "Estrai in locale titolo, autore, data e corpo pulito della scheda corrente. Nessun server richiesto."
+  },
+  "extActionTitle": {
+    "message": "PageExtract · Estrai questo articolo"
+  }
+}

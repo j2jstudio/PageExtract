@@ -1,5 +1,5 @@
 /**
- * 七种语言词条完整度测试。
+ * 九种语言词条完整度测试。
  */
 import { describe, expect, it } from 'vitest';
 import { MessageCatalog } from '../../src/shared/i18n/MessageCatalog';
@@ -8,8 +8,9 @@ import { SUPPORTED_LOCALES } from '../../src/shared/i18n/LocaleResolver';
 describe('MessageCatalog', () => {
   const catalog = new MessageCatalog();
 
-  it('七种语言都包含与英文相同的全部词条', () => {
+  it('九种语言都包含与英文相同的全部词条', () => {
     const englishKeys = catalog.keysOf('en');
+    expect(SUPPORTED_LOCALES).toHaveLength(9);
     expect(englishKeys.length).toBeGreaterThan(40);
     for (const locale of SUPPORTED_LOCALES) {
       expect(catalog.keysOf(locale)).toEqual(englishKeys);

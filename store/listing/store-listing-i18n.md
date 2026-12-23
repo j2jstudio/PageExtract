@@ -17,6 +17,16 @@
 - Summary: Extrayez l’article actuel en local dans Chrome. Titre, auteur, date et corps restent sur votre appareil.
 - Selling points: Extraction locale; lecture, contexte IA, clip Markdown et citations; seulement activeTab et scripting.
 
+## Español (`es`)
+- Name: PageExtract — Extractor local de artículos
+- Summary: Extrae el artículo actual en local en Chrome. Título, autor, fecha y cuerpo limpio se quedan en tu dispositivo.
+- Selling points: Extracción local; lectura, contexto de IA, recorte Markdown y citas; solo activeTab y scripting.
+
+## Italiano (`it`)
+- Name: PageExtract — Estrattore locale di articoli
+- Summary: Estrai l’articolo corrente in locale in Chrome. Titolo, autore, data e corpo pulito restano sul dispositivo.
+- Selling points: Estrazione locale; lettura, contesto IA, ritaglio Markdown e citazioni; solo activeTab e scripting.
+
 ## 日本語 (`ja`)
 - Name: PageExtract — ローカル記事抽出
 - Summary: Chrome で現在の記事を端末内抽出。タイトル、著者、日付、本文はこの端末に留まります。

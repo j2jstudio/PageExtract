@@ -1,9 +1,9 @@
 /**
- * 将浏览器语言标签归一到扩展支持的 7 种语言。
+ * 将浏览器语言标签归一到扩展支持的 9 种语言。
  */
 
 /** 扩展支持的语言代码 */
-export const SUPPORTED_LOCALES = ['en', 'de', 'fr', 'ja', 'ko', 'zh_CN', 'zh_TW'] as const;
+export const SUPPORTED_LOCALES = ['en', 'de', 'fr', 'es', 'it', 'ja', 'ko', 'zh_CN', 'zh_TW'] as const;
 
 /** 支持的语言代码联合类型 */
 export type LocaleCode = (typeof SUPPORTED_LOCALES)[number];
@@ -42,7 +42,15 @@ export class LocaleResolver {
       return 'zh_CN';
     }
     const primary = tag.split('-')[0] ?? '';
-    if (primary === 'de' || primary === 'fr' || primary === 'ja' || primary === 'ko' || primary === 'en') {
+    if (
+      primary === 'de' ||
+      primary === 'fr' ||
+      primary === 'es' ||
+      primary === 'it' ||
+      primary === 'ja' ||
+      primary === 'ko' ||
+      primary === 'en'
+    ) {
       return primary;
     }
     return 'en';

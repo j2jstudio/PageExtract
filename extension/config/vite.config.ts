@@ -56,7 +56,7 @@ export default defineConfig({
     outDir: fileURLToPath(new URL('../dist', import.meta.url)),
     emptyOutDir: true,
     sourcemap: false,
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         popup: fileURLToPath(new URL('../src/pages/popup.html', import.meta.url)),
         reader: fileURLToPath(new URL('../src/pages/reader.html', import.meta.url)),

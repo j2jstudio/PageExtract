@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "vite --config config/vite.config.ts",
     "typecheck": "vue-tsc --noEmit -p config/tsconfig.json",
-    "lint": "eslint --config config/eslint.config.js . --max-warnings 0",
+    "lint": "cd .. && eslint --config extension/config/eslint.config.js extension website --max-warnings 0",
     "test": "vitest run --config config/vitest.config.ts",
     "verify:structure": "node scripts/verify-structure.mjs",
     "build": "vite build --config config/vite.config.ts",

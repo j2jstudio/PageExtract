@@ -20,7 +20,7 @@
 html,
 body {
   margin: 0;
-  width: 460px;
+  width: 500px;
   min-height: 560px;
   background: var(--paper);
   color: var(--ink);
@@ -99,7 +99,9 @@ button {
   color: var(--muted);
   padding: 6px 2px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .tab-bar button.active {

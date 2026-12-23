@@ -1,35 +1,58 @@
-# PageExtract · 页萃
+# PageExtract
 
-基于开源库 [webxtract](https://github.com/taehnkim/webxtract)（MIT）的 Chrome Manifest V3 扩展。在浏览器本地从当前标签页**渲染后的 DOM** 抽取文章标题、作者、日期与干净正文，不依赖任何后端或外部 API。默认界面语言为英文，可切换 7 种语言。官网静态页位于 `website/`，商店素材位于 `store/`。
+PageExtract is a Chrome Manifest V3 extension that extracts the current article on your device. It reads the rendered DOM of the tab you choose and returns the title, author, publication date, and a clean body. Nothing is uploaded, and the extension does not call a backend.
 
-## 功能
+The interface defaults to English and can switch among nine languages: English, German, French, Spanish, Italian, Japanese, Korean, Simplified Chinese, and Traditional Chinese.
 
-- 文章判定与元数据抽取（含置信度）
-- 阅读模式与干净正文复制
-- AI 上下文格式化（字符数与 token 估算）
-- Markdown / 纯文本剪藏导出
-- APA / MLA / BibTeX 引用生成
-- 非文章页、受限页、字段缺失时的中文降级提示与手工补全
+## Privacy and permissions
 
-## 开发
+PageExtract requests only `activeTab` and `scripting`.
+
+- `activeTab` gives temporary access to the tab you chose after you click the extension icon.
+- `scripting` injects a local reader so the extension can read the rendered page.
+
+There are no host permissions, no analytics, and no remote code. Article text stays in the browser. The latest extraction is kept in IndexedDB for the reader page. The language choice is stored in `localStorage`.
+
+## Repository layout
+
+- `extension/` — Chrome extension source, tests, and build scripts
+- `website/` — static site for `https://pageextract.tools.place`
+- `store/` — Chrome Web Store icons, promo tiles, screenshots, and listing copy
+
+## Develop and verify
+
+Run these commands inside `extension/`:
 
 ```bash
+cd extension
 npm install
 npm run verify
 ```
 
-`npm run verify` 会依次执行结构检查、类型检查、ESLint、单元测试与生产构建。构建产物位于 `dist/`。
+`npm run verify` checks repository structure, TypeScript, ESLint, unit tests, and the production build. The unpacked extension is written to `extension/dist/`.
 
-## 加载扩展
+## Load the extension
 
-1. 打开 Chrome，访问 `chrome://extensions`
-2. 打开右上角「开发者模式」
-3. 点击「加载已解压的扩展程序」
-4. 选择本仓库的 `dist/` 目录
-5. 打开一篇文章页，点击工具栏中的「页萃」图标
+1. Open `chrome://extensions`.
+2. Turn on Developer mode.
+3. Choose **Load unpacked**.
+4. Select the `extension/dist/` directory.
+5. Open an article page and click the PageExtract icon.
 
-仅申请 `activeTab` 与 `scripting`：只有在你点击扩展图标后，才会读取当前标签页。
+## Website and feedback
 
-## 许可
+`website/` is a static site. Deploy it to `https://pageextract.tools.place`. The privacy policy URL is `https://pageextract.tools.place/privacy.html`.
 
-本扩展代码按项目仓库许可使用。`vendor/webxtract` 内的浏览器包、`tiny.bin` 权重与第三方声明遵循 webxtract 的 MIT 协议及其第三方许可。
+The homepage embeds the shared feedback form:
+
+`https://feedback.tools.place/?embedded=1&product_name=PageExtract`
+
+A full-page fallback is:
+
+`https://feedback.tools.place/?product_name=PageExtract`
+
+The static site does not contain an app secret. Feedback is submitted by the feedback service to `POST https://feedback.tools.place/api/v1/feedback`.
+
+## Credits
+
+PageExtract is built on the MIT-licensed [webxtract](https://github.com/taehnkim/webxtract) project. The browser bundle, `tiny.bin` weights, and third-party notices under `extension/vendor/webxtract` follow the webxtract MIT license and its third-party licenses.

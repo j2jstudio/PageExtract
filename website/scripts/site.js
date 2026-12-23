@@ -1,9 +1,9 @@
 /**
- * 官网主页：主题切换、七语言文案与本地偏好。
+ * 官网主页：主题切换、九语言文案与本地偏好。
  */
 (function () {
   /** 支持的语言 */
-  var LOCALES = ['en', 'de', 'fr', 'ja', 'ko', 'zh_CN', 'zh_TW'];
+  var LOCALES = ['en', 'de', 'fr', 'es', 'it', 'ja', 'ko', 'zh_CN', 'zh_TW'];
   /** 语言偏好键 */
   var LOCALE_KEY = 'pageextract.site.locale';
   /** 主题偏好键 */

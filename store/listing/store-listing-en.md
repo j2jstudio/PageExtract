@@ -25,7 +25,7 @@ From the same popup you can:
 
 If a page is not an article, cannot be scripted, or is missing fields, PageExtract explains the problem and lets you fall back to raw text or fill in the fields yourself.
 
-The interface is available in English, German, French, Japanese, Korean, Simplified Chinese, and Traditional Chinese. English is the default.
+The interface is available in English, German, French, Spanish, Italian, Japanese, Korean, Simplified Chinese, and Traditional Chinese. English is the default.
 
 PageExtract is built on the MIT-licensed open-source project webxtract. The model weights ship inside the extension. There is no backend and no remote code.
 
