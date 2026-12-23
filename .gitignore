@@ -1,8 +1,25 @@
+# Dependencies and build output
 extension/node_modules
 extension/dist
 extension/coverage
 node_modules
 dist
 coverage
-.DS_Store
+
+# Local packaging
+*.zip
+*.crx
+*.pem
+__MACOSX
+
+# Local env and logs
+.env
+.env.*
 *.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Alternate lockfile; this repo uses npm
+extension/pnpm-lock.yaml

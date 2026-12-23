@@ -53,6 +53,10 @@ A full-page fallback is:
 
 The static site does not contain an app secret. Feedback is submitted by the feedback service to `POST https://feedback.tools.place/api/v1/feedback`.
 
+## License
+
+PageExtract is released under the MIT License. See `LICENSE`.
+
 ## Credits
 
 PageExtract is built on the MIT-licensed [webxtract](https://github.com/taehnkim/webxtract) project. The browser bundle, `tiny.bin` weights, and third-party notices under `extension/vendor/webxtract` follow the webxtract MIT license and its third-party licenses.

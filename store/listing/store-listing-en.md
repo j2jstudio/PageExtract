@@ -52,16 +52,17 @@ PageExtract extracts article metadata and clean body text from the current tab s
 No. All JavaScript, the webxtract browser bundle, and the `tiny.bin` weights are packaged inside the extension. The extension does not load or execute remote code.
 
 ## Data Usage
-- PageExtract does not collect or transmit personally identifiable information.
-- PageExtract does not collect health information, financial information, authentication information, personal communications, location, web history, user activity, or website content for the developer.
-- Extracted article text stays in the browser. The latest result is stored locally in IndexedDB so the reader page can open it.
+- Check **Website content**. After the user clicks the toolbar icon, PageExtract reads the current tab URL, title, HTML, visible text, and extracted article fields, then stores the latest result locally in IndexedDB.
+- Leave unchecked: personally identifiable information, health information, financial and payment information, authentication information, personal communications, location, web history, and user activity.
 - Language preference is stored locally in `localStorage`.
+- Page content stays in the browser and is not uploaded to the developer.
 - The extension does not sell user data.
 - The extension does not use or transfer user data for purposes unrelated to extracting the current article.
 - The extension does not use or transfer user data to determine creditworthiness or for lending purposes.
 
 ## Privacy Certification Checkboxes
-- I do not collect user data: the extension processes page content locally and does not send it to the developer.
+- Do **not** check “I do not collect or use user data”. Local handling of website content still counts as handling user data.
 - Data is not sold to third parties.
 - Data is not used or transferred for purposes unrelated to the single purpose.
 - Data is not used or transferred to determine creditworthiness or for lending.
+- Certify that data usage complies with the Developer Program Policies.
