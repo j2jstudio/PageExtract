@@ -11,4 +11,6 @@ npm run verify
 
 The default UI language is English. The popup can switch among English, German, French, Spanish, Italian, Japanese, Korean, Simplified Chinese, and Traditional Chinese.
 
-Only `activeTab` and `scripting` are requested. See the repository root `README.md` for loading steps, the website, and the webxtract credit.
+Only `activeTab` and `scripting` are requested. Install the published extension from the Chrome Web Store: https://chromewebstore.google.com/detail/pageextract-%E2%80%94-local-artic/hiemgeajbpmeifeejpjejjipcafkncnp
+
+See the repository root `README.md` for loading steps, the website, and the webxtract credit.

@@ -4,6 +4,18 @@ PageExtract is a Chrome Manifest V3 extension that extracts the current article 
 
 The interface defaults to English and can switch among nine languages: English, German, French, Spanish, Italian, Japanese, Korean, Simplified Chinese, and Traditional Chinese.
 
+## Install
+
+Install PageExtract from the Chrome Web Store:
+
+https://chromewebstore.google.com/detail/pageextract-%E2%80%94-local-artic/hiemgeajbpmeifeejpjejjipcafkncnp
+
+After installation, open an article page and click the PageExtract icon.
+
+- Website: https://pageextract.tools.place
+- Privacy policy: https://pageextract.tools.place/privacy.html
+- Source: https://github.com/j2jstudio/PageExtract
+
 ## Privacy and permissions
 
 PageExtract requests only `activeTab` and `scripting`.
@@ -31,7 +43,9 @@ npm run verify
 
 `npm run verify` checks repository structure, TypeScript, ESLint, unit tests, and the production build. The unpacked extension is written to `extension/dist/`.
 
-## Load the extension
+## Load an unpacked build
+
+Use this path when you are developing locally:
 
 1. Open `chrome://extensions`.
 2. Turn on Developer mode.
